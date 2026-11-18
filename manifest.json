@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "yash.spotify",
+  "name": "Spotify",
+  "version": "1.0.0",
+  "author": "YashmitVaish",
+  "description": "Spotify now-playing with inline controls and an expandable detail card",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Spotify",
+    "description": "Spotify now-playing with controls; click to expand",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  }
+}
