@@ -2,6 +2,8 @@
 
 A bar widget for the [Omarchy](https://omarchy.org) shell that shows what Spotify is playing, with playback controls right in the bar. Click it to expand a card with album art, a seek bar and more.
 
+<p align="center"><img src="images/preview.png" alt="Expanded Spotify card" width="320"></p>
+
 ## Features
 
 **In the bar**
