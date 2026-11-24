@@ -36,7 +36,14 @@ BarWidget {
   readonly property string title: player ? String(player.trackTitle || "") : ""
   readonly property string artist: player ? String(player.trackArtist || "") : ""
   readonly property string album: player ? String(player.trackAlbum || "") : ""
-  readonly property string artUrl: player ? String(player.trackArtUrl || "") : ""
+  // Any MPRIS player can claim to be Spotify, and trackArtUrl is fed straight
+  // to the image loader, so only load art from Spotify's own CDN. Anything
+  // else (other hosts, LAN addresses, file://, http://) shows the placeholder.
+  function safeArtUrl(u) {
+    u = String(u || "")
+    return /^https:\/\/i\.scdn\.co\/image\/[A-Za-z0-9]+$/.test(u) ? u : ""
+  }
+  readonly property string artUrl: player ? safeArtUrl(player.trackArtUrl) : ""
   readonly property real length: player && player.lengthSupported ? player.length : 0
 
   property bool popupOpen: false
