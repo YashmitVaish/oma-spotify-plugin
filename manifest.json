@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "yash.spotify",
   "name": "Spotify",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "YashmitVaish",
   "description": "Spotify now-playing with inline controls and an expandable detail card",
   "kinds": [

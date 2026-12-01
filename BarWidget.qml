@@ -85,9 +85,17 @@ BarWidget {
   function focusSpotify() {
     // Match the Spotify window by class only; title matching would also hit
     // any terminal or browser tab with "Spotify" in its title.
+    // If the window was hidden on close (hypr/spotify.lua), bring it back to
+    // the current workspace first.
     Quickshell.execDetached(["sh", "-c",
-      "addr=$(hyprctl clients -j | jq -r '.[] | select(.class | test(\"^spotify$\"; \"i\")) | .address' | head -n1); " +
-      "if [ -n \"$addr\" ]; then hyprctl dispatch \"hl.dsp.focus({ window = \\\"address:$addr\\\" })\" >/dev/null 2>&1 || hyprctl dispatch focuswindow \"address:$addr\"; " +
+      "c=$(hyprctl clients -j | jq -r '[.[] | select(.class | test(\"^spotify$\"; \"i\"))][0] // empty | \"\\(.address) \\(.workspace.name)\"'); " +
+      "addr=${c%% *}; ws=${c#* }; " +
+      "if [ -n \"$addr\" ]; then " +
+        "case \"$ws\" in special:spotify*) " +
+          "cur=$(hyprctl activeworkspace -j | jq -r '.id'); " +
+          "hyprctl dispatch \"hl.dsp.window.move({ workspace = \\\"$cur\\\", follow = true, window = \\\"address:$addr\\\" })\" >/dev/null 2>&1 || hyprctl dispatch movetoworkspace \"$cur,address:$addr\";; " +
+        "esac; " +
+        "hyprctl dispatch \"hl.dsp.focus({ window = \\\"address:$addr\\\" })\" >/dev/null 2>&1 || hyprctl dispatch focuswindow \"address:$addr\"; " +
       "else exec setsid uwsm-app -- spotify; fi"])
     popupOpen = false
   }
@@ -425,6 +433,16 @@ BarWidget {
         iconText: "󰓇"
         foreground: root.bar.foreground
         onClicked: root.focusSpotify()
+      }
+
+      // Closing the window only hides Spotify (hypr/spotify.lua), so offer a real quit.
+      Button {
+        width: parent.width
+        visible: root.player ? root.player.canQuit : false
+        text: "Quit Spotify"
+        iconText: "󰗼"
+        foreground: root.bar.foreground
+        onClicked: { if (root.player) root.player.quit(); root.popupOpen = false }
       }
     }
   }

@@ -14,6 +14,7 @@ A bar widget for the [Omarchy](https://omarchy.org) shell that shows what Spotif
 - Scroll over the widget to skip to the previous or next track
 - Middle-click the title to play or pause
 - When nothing is playing, the widget shows just the icon and dimmed controls; click it to open Spotify, or switch to it if it's already open
+- **Closing Spotify hides it instead of quitting** (optional, see [Keep playing after closing](#keep-playing-after-closing)), so the music and the widget keep going
 
 **Expanded card**
 
@@ -21,7 +22,8 @@ A bar widget for the [Omarchy](https://omarchy.org) shell that shows what Spotif
 - Seek bar with elapsed and total time
 - Shuffle, previous, play-pause, next and repeat (off → all → one)
 - Volume slider, when your Spotify build exposes volume over MPRIS
-- **Open Spotify** button
+- **Open Spotify** button (also brings back a hidden Spotify window)
+- **Quit Spotify** button
 
 ## Requirements
 
@@ -50,6 +52,16 @@ omarchy plugin enable yash.spotify
 
 If the widget doesn't appear after installing, run `omarchy restart shell`.
 
+### Keep playing after closing
+
+Spotify only publishes its playback while the app is running, so closing the window normally stops the music and leaves the widget empty. To make <kbd>Super</kbd>+<kbd>W</kbd> hide Spotify instead, add this line at the end of `~/.config/hypr/hyprland.lua`:
+
+```lua
+dofile(os.getenv("HOME") .. "/.config/omarchy/plugins/yash.spotify/hypr/spotify.lua")
+```
+
+Then run `hyprctl reload`. Other windows still close as usual, and <kbd>Super</kbd>+<kbd>Q</kbd> still quits Spotify. The hidden Spotify window sits on the `special:spotify` workspace; click **Open Spotify** in the widget to bring it back, or <kbd>Super</kbd>+<kbd>Q</kbd> / **Quit Spotify** in the card to really quit. To turn this off, remove the line.
+
 ## Controls
 
 | Action | Where | Result |
@@ -59,6 +71,8 @@ If the widget doesn't appear after installing, run `omarchy restart shell`.
 | Middle-click | Title | Play or pause |
 | Scroll | Anywhere on the widget | Previous (up) / next (down) |
 | Click | Widget, nothing playing | Open or focus Spotify |
+| <kbd>Super</kbd>+<kbd>W</kbd> | Spotify window | Hide Spotify, keep playing (with the Hyprland snippet) |
+| <kbd>Super</kbd>+<kbd>Q</kbd> | Spotify window | Quit Spotify |
 
 ## Troubleshooting
 
